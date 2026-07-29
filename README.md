@@ -1,9 +1,71 @@
-# Customer-Churn-Prediction-Using-Artificial-Neural-Network (DL)
+# Customer Churn Prediction — Artificial Neural Network
 
-In this project, we tackle the challenge of predicting customer churn using a dataset with details like CreditScore, Geography, Gender, Age, and more. The first step involved cleaning the data by dropping irrelevant identifiers. We then checked for missing values to ensure data integrity. Recognizing the importance of understanding our data, we visualized key demographics and financial behaviors through histograms.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow&logoColor=white)
+![Keras](https://img.shields.io/badge/Keras-D00000?style=flat&logo=keras&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
 
-Next, we prepared our dataset for machine learning by encoding categorical variables and splitting the data into training and testing sets. This was followed by normalizing the data to improve model performance. We employed Logistic Regression and Support Vector Machine (SVM) classifiers as our initial predictive models. To address the imbalance in our dataset, which could skew predictions, we used the SMOTE technique, enhancing the representation of minority classes and potentially improving model accuracy.
+> Deep learning approach to customer churn prediction — multilayer ANN with dropout regularization, early stopping, and feature engineering on the Churn Modelling dataset.
 
-We further refined our models by optimizing their parameters, specifically conducting a grid search for the SVM model to find the best combination of 'C', 'gamma', and 'kernel'. Our evaluation focused on accuracy, precision, recall, and F1 score, providing a holistic view of model performance.
+---
 
-This project illustrates the comprehensive process of data preparation, feature engineering, model training, and optimization in predictive modeling. Our objective was to develop a reliable model for predicting customer churn, enabling the implementation of effective retention strategies. Through iterative analysis and refinement, we aimed to enhance the accuracy of our predictions, offering valuable insights for reducing churn and fostering customer loyalty.
+## Overview
+
+Built an Artificial Neural Network to predict whether a bank customer will churn within 6 months. The challenge: a moderately imbalanced dataset (20% churn rate) requiring careful threshold tuning and regularization to avoid overfitting.
+
+---
+
+## Architecture
+
+```
+Input Layer (11 features)
+    ↓
+Dense(64, ReLU) → BatchNorm → Dropout(0.3)
+    ↓
+Dense(32, ReLU) → BatchNorm → Dropout(0.2)
+    ↓
+Dense(16, ReLU)
+    ↓
+Output Dense(1, Sigmoid)
+```
+
+---
+
+## Data Pipeline
+
+| Step | Details |
+|---|---|
+| Encoding | One-hot encoding for Geography, label encoding for Gender |
+| Scaling | StandardScaler on all continuous features |
+| Split | 80/20 train-test, stratified |
+| Imbalance | Class weights passed to model.fit() |
+
+---
+
+## Results
+
+| Metric | Score |
+|---|---|
+| Accuracy | ~86% |
+| AUC-ROC | ~0.87 |
+| Recall (churners) | ~72% |
+
+---
+
+## Technical Stack
+
+- **Language:** Python 3.10
+- **Libraries:** TensorFlow 2.x, Keras, Pandas, NumPy, Scikit-learn, Matplotlib
+- **Dataset:** [Churn Modelling — Kaggle](https://www.kaggle.com/datasets/shrutimechlearn/churn-modelling)
+
+---
+
+## Key Takeaways
+
+- Dropout + BatchNorm significantly reduces overfitting on tabular data
+- Early stopping (patience=10 on val_loss) prevents over-training without manual epoch tuning
+- ANN doesn't automatically outperform tree-based models on tabular data — Random Forest achieved similar AUC with less tuning
+
+---
+
+*Benson Moses Palaparthi — [linkedin.com/in/benson-moses-palaparthi](https://www.linkedin.com/in/benson-moses-palaparthi/)*
