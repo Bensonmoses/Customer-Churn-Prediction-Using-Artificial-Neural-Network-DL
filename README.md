@@ -68,4 +68,4 @@ Output Dense(1, Sigmoid)
 
 ---
 
-*Benson Moses Palaparthi — [linkedin.com/in/benson-moses-palaparthi](https://www.linkedin.com/in/benson-moses-palaparthi/)*
+*Benson P — [linkedin.com/in/benson-moses](https://www.linkedin.com/in/benson-moses/)*
